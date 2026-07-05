@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MamaPutOnline – Hot Nigerian Meals Delivered</title>
+
+  <!-- Google Fonts: Playfair Display for headlines, Lato for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&family=Satisfy&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome for icons (social media, search, cart) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="./claude.css" />
+
+</head>
+<body>
+
+  <!-- ============================================================
+       TOP BAR / NAVIGATION
+  ============================================================ -->
+  <header class="navbar">
+
+    <!-- Logo on the top-left -->
+    <div class="navbar__logo">
+      <span class="logo-icon">🍲</span>
+      <div class="logo-text">
+        <span class="logo-main">MamaPut</span><span class="logo-accent">Online</span>
+        <small class="logo-tagline">Hot meals. Delivered fresh.</small>
+      </div>
+    </div>
+
+    <!-- Navigation links (centre) -->
+    <nav class="navbar__links">
+      <div class="nav-item has-dropdown">
+        <a href="#menu">Products</a>
+        <ul class="dropdown">
+          <li><a href="#soups">Soups</a></li>
+          <li><a href="#rice">Rice & Grains</a></li>
+          <li><a href="#proteins">Proteins</a></li>
+          <li><a href="#snacks">Snacks & Sides</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-item has-dropdown">
+        <a href="#services">Services</a>
+        <ul class="dropdown">
+          <li><a href="#">Bulk Orders</a></li>
+          <li><a href="#">Party Catering</a></li>
+          <li><a href="#">Meal Subscriptions</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-item has-dropdown">
+        <a href="#customer-service">Customer Service</a>
+        <ul class="dropdown">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+        </ul>
+      </div>
+      <div class="nav-item">
+        <a href="#contact">Contact Us</a>
+      </div>
+    </nav>
+
+    <!-- Search bar + cart icon (top-right) -->
+    <div class="navbar__actions">
+      <div class="search-bar">
+        <input type="text" placeholder="Search meals…" aria-label="Search meals" />
+        <button aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+      <button class="cart-btn" aria-label="View cart">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+
+  </header><!-- /navbar -->
+
+
+  <!-- ============================================================
+       HERO SECTION (two-column layout)
+  ============================================================ -->
+  <section class="hero" id="hero">
+
+    <!-- Left column: food image -->
+    <div class="hero__image-col">
+      <!-- We use a rich food illustration / stock-style image via URL -->
+      <img
+        src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=900&q=85&fit=crop"
+        alt="Steaming bowl of Nigerian egusi soup with pounded yam"
+        class="hero__food-img"
+      />
+      <!-- Overlay badge -->
+      <div class="hero__badge">
+        <span>🔥 Fresh today</span>
+      </div>
+    </div>
+
+    <!-- Right column: copy + CTA -->
+    <div class="hero__copy-col">
+      <p class="hero__eyebrow">Nigeria's favourite online mama put</p>
+      <h1 class="hero__headline">
+        Real home<br/>cooking,<br/>
+        <em>right at<br/>your door.</em>
+      </h1>
+      <p class="hero__subtext">
+        Don't miss out! Order freshly cooked Nigerian soups, swallows, rice dishes
+        and small chops — made with love and delivered hot to your doorstep today.
+      </p>
+      <div class="hero__cta-group">
+        <a href="#menu" class="btn btn--primary">Order Now 🛒</a>
+        <a href="#menu" class="btn btn--outline">See Our Menu</a>
+      </div>
+      <!-- Mini trust badges -->
+      <div class="hero__trust">
+        <span><i class="fas fa-truck"></i> Same-day delivery</span>
+        <span><i class="fas fa-fire-alt"></i> Always fresh</span>
+        <span><i class="fas fa-star"></i> 4.9 / 5 rating</span>
+      </div>
+    </div>
+
+  </section><!-- /hero -->
+
+
+  <!-- ============================================================
+       ANNOUNCEMENT TICKER
+  ============================================================ -->
+  <div class="ticker">
+    <div class="ticker__track">
+      <span>🍽 Free delivery on orders above ₦5,000 &nbsp;|&nbsp;</span>
+      <span>🎉 New item: Ofe Onugbu (Bitter Leaf Soup) now available &nbsp;|&nbsp;</span>
+      <span>⏰ Order before 1 PM for same-day delivery &nbsp;|&nbsp;</span>
+      <span>🍱 Bulk orders &amp; party catering available — call 0800-MAMPUT &nbsp;|&nbsp;</span>
+      <span>💚 100% fresh ingredients, cooked daily &nbsp;|&nbsp;</span>
+      <span>🍽 Free delivery on orders above ₦5,000 &nbsp;|&nbsp;</span>
+      <span>🎉 New item: Ofe Onugbu (Bitter Leaf Soup) now available &nbsp;|&nbsp;</span>
+      <span>⏰ Order before 1 PM for same-day delivery &nbsp;|&nbsp;</span>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MAIN CONTENT: Sidebar + Product Grid
+  ============================================================ -->
+  <main class="main-content" id="menu">
+
+    <!-- ---- LEFT SIDEBAR ---- -->
+    <aside class="sidebar" id="sidebar">
+      <h2 class="sidebar__title">Browse Menu</h2>
+
+      <ul class="sidebar__list">
+        <li class="sidebar__section-label">🥘 Soups</li>
+        <li><a href="#soups" class="sidebar__link active">All Soups</a></li>
+        <li><a href="#soups" class="sidebar__link">Egusi Soup</a></li>
+        <li><a href="#soups" class="sidebar__link">Ewedu Soup</a></li>
+        <li><a href="#soups" class="sidebar__link">Ora Soup</a></li>
+        <li><a href="#soups" class="sidebar__link">Edikaikong</a></li>
+        <li><a href="#soups" class="sidebar__link">Okazi Soup</a></li>
+        <li><a href="#soups" class="sidebar__link">Ogbono Soup</a></li>
+        <li><a href="#soups" class="sidebar__link">Okro Soup</a></li>
+
+        <li class="sidebar__section-label">🍚 Rice &amp; Grains</li>
+        <li><a href="#rice" class="sidebar__link">Jollof Rice</a></li>
+        <li><a href="#rice" class="sidebar__link">Fried Rice</a></li>
+        <li><a href="#rice" class="sidebar__link">Porridge Yam</a></li>
+        <li><a href="#rice" class="sidebar__link">Porridge Beans</a></li>
+
+        <li class="sidebar__section-label">🍗 Proteins</li>
+        <li><a href="#proteins" class="sidebar__link">Fried Chicken</a></li>
+        <li><a href="#proteins" class="sidebar__link">Kpomo</a></li>
+
+        <li class="sidebar__section-label">🍌 Snacks &amp; Sides</li>
+        <li><a href="#snacks" class="sidebar__link">Fried Plantain</a></li>
+        <li><a href="#snacks" class="sidebar__link">Abacha</a></li>
+        <li><a href="#snacks" class="sidebar__link">Nkwobi</a></li>
+      </ul>
+
+      <!-- Promo box in sidebar -->
+      <div class="sidebar__promo">
+        <p>🎁 <strong>10% off</strong> your first order!</p>
+        <p>Use code: <code>MAMAFIRST</code></p>
+      </div>
+    </aside><!-- /sidebar -->
+
+
+    <!-- ---- PRODUCT GRID ---- -->
+    <section class="product-area">
+
+      <!-- ===== ROW 1: Soups ===== -->
+      <div class="product-row" id="soups">
+        <h2 class="row-title"><span>🥘</span> Our Soups</h2>
+        <div class="product-grid">
+
+          <!-- Card 1: Egusi Soup -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">20% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&q=80&fit=crop" alt="Egusi Soup" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Egusi Soup</h3>
+              <p class="card__desc">Rich melon-seed soup with assorted meat &amp; stockfish</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦2,500</span>
+                <span class="card__price">₦2,000</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card 2: Ewedu Soup -->
+          <article class="product-card">
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80&fit=crop" alt="Ewedu Soup" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Ewedu Soup</h3>
+              <p class="card__desc">Silky jute-leaf soup, best paired with amala</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦1,500</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card 3: Ora Soup -->
+          <article class="product-card">
+            <div class="card__badge card__badge--new">NEW</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80&fit=crop" alt="Ora Soup" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Ora Soup</h3>
+              <p class="card__desc">Igbo classic with ora leaves, cocoyam &amp; assorted meat</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦2,200</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card 4: Edikaikong -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">15% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80&fit=crop" alt="Edikaikong" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Edikaikong</h3>
+              <p class="card__desc">Ugu &amp; waterleaf soup from Calabar, protein-rich</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦2,800</span>
+                <span class="card__price">₦2,380</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card 5: Okazi Soup -->
+          <article class="product-card">
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80&fit=crop" alt="Okazi Soup" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Okazi Soup</h3>
+              <p class="card__desc">Wild spinach soup with periwinkle &amp; palm kernel</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦2,500</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card 6: Ogbono Soup -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">10% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80&fit=crop" alt="Ogbono Soup" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Ogbono Soup</h3>
+              <p class="card__desc">Draw soup with bush mango seeds &amp; smoked fish</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦2,200</span>
+                <span class="card__price">₦1,980</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card 7: Okro Soup -->
+          <article class="product-card">
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80&fit=crop" alt="Okro Soup" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Okro Soup</h3>
+              <p class="card__desc">Slimy &amp; flavourful — made with prawns &amp; goat meat</p>
+              <div class="card__qty-row">
+                <span class="card__qty">500 ml</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦2,000</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+        </div><!-- /product-grid soups -->
+      </div><!-- /row 1 -->
+
+
+      <!-- ===== ROW 2: Rice & Grains ===== -->
+      <div class="product-row" id="rice">
+        <h2 class="row-title"><span>🍚</span> Rice &amp; Grains</h2>
+        <div class="product-grid">
+
+          <!-- Card: Jollof Rice -->
+          <article class="product-card">
+            <div class="card__badge card__badge--bestseller">BESTSELLER</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80&fit=crop" alt="Jollof Rice" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Jollof Rice</h3>
+              <p class="card__desc">Party-style smoky jollof with seasoned tomato base</p>
+              <div class="card__qty-row">
+                <span class="card__qty">1 plate (350 g)</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦1,800</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Fried Rice -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">25% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80&fit=crop" alt="Fried Rice" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Fried Rice</h3>
+              <p class="card__desc">Colourful stir-fried rice with carrots, green peas &amp; prawns</p>
+              <div class="card__qty-row">
+                <span class="card__qty">1 plate (350 g)</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦2,000</span>
+                <span class="card__price">₦1,500</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Porridge Yam -->
+          <article class="product-card">
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80&fit=crop" alt="Porridge Yam" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Porridge Yam</h3>
+              <p class="card__desc">Soft yam cooked with palm oil, crayfish &amp; vegetables</p>
+              <div class="card__qty-row">
+                <span class="card__qty">1 bowl (400 g)</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦1,400</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Porridge Beans -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">15% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80&fit=crop" alt="Porridge Beans" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Porridge Beans</h3>
+              <p class="card__desc">Honey beans (ewa) cooked low &amp; slow with palm oil &amp; crayfish</p>
+              <div class="card__qty-row">
+                <span class="card__qty">1 bowl (400 g)</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦1,200</span>
+                <span class="card__price">₦1,020</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+        </div><!-- /product-grid rice -->
+      </div><!-- /row 2 -->
+
+
+      <!-- ===== ROW 3: Proteins ===== -->
+      <div class="product-row" id="proteins">
+        <h2 class="row-title"><span>🍗</span> Proteins</h2>
+        <div class="product-grid">
+
+          <!-- Card: Fried Chicken -->
+          <article class="product-card">
+            <div class="card__badge card__badge--bestseller">BESTSELLER</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80&fit=crop" alt="Fried Chicken" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Fried Chicken</h3>
+              <p class="card__desc">Crispy, well-seasoned, Nigerian-style fried chicken</p>
+              <div class="card__qty-row">
+                <span class="card__qty">2 pieces</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦3,500</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Kpomo -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">10% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80&fit=crop" alt="Kpomo" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Kpomo (Cow Skin)</h3>
+              <p class="card__desc">Tender, spiced cowhide — perfect with any soup</p>
+              <div class="card__qty-row">
+                <span class="card__qty">100 g portion</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦1,000</span>
+                <span class="card__price">₦900</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Assorted Meat -->
+          <article class="product-card">
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&q=80&fit=crop" alt="Assorted Meat" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Assorted Meat</h3>
+              <p class="card__desc">Goat meat, tripe &amp; liver slow-cooked in native sauce</p>
+              <div class="card__qty-row">
+                <span class="card__qty">150 g portion</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦2,000</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Ponmo & Stockfish -->
+          <article class="product-card">
+            <div class="card__badge card__badge--new">NEW</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80&fit=crop" alt="Stockfish" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Smoked Stockfish</h3>
+              <p class="card__desc">Pre-soaked &amp; seasoned stockfish, ready to add to soups</p>
+              <div class="card__qty-row">
+                <span class="card__qty">100 g portion</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦1,500</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+        </div><!-- /product-grid proteins -->
+      </div><!-- /row 3 -->
+
+
+      <!-- ===== ROW 4: Snacks & Sides ===== -->
+      <div class="product-row" id="snacks">
+        <h2 class="row-title"><span>🍌</span> Snacks &amp; Sides</h2>
+        <div class="product-grid">
+
+          <!-- Card: Fried Plantain -->
+          <article class="product-card">
+            <div class="card__badge card__badge--bestseller">BESTSELLER</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&q=80&fit=crop" alt="Fried Plantain" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Fried Plantain (Dodo)</h3>
+              <p class="card__desc">Sweet ripe plantain, golden-fried to perfection</p>
+              <div class="card__qty-row">
+                <span class="card__qty">6 pieces</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦800</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Abacha -->
+          <article class="product-card">
+            <div class="card__badge card__badge--discount">20% OFF</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1540914124281-342587941389?w=400&q=80&fit=crop" alt="Abacha" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Abacha (African Salad)</h3>
+              <p class="card__desc">Shredded cassava with garden egg, ugba &amp; palm oil</p>
+              <div class="card__qty-row">
+                <span class="card__qty">1 plate (300 g)</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__old-price">₦1,500</span>
+                <span class="card__price">₦1,200</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Nkwobi -->
+          <article class="product-card">
+            <div class="card__badge card__badge--new">NEW</div>
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80&fit=crop" alt="Nkwobi" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Nkwobi</h3>
+              <p class="card__desc">Cow-foot delicacy in spiced palm oil &amp; utazi leaves</p>
+              <div class="card__qty-row">
+                <span class="card__qty">1 bowl (250 g)</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦3,000</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+          <!-- Card: Moi Moi -->
+          <article class="product-card">
+            <div class="card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80&fit=crop" alt="Moi Moi" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">Moi Moi</h3>
+              <p class="card__desc">Steamed bean pudding with egg, fish &amp; peppers inside</p>
+              <div class="card__qty-row">
+                <span class="card__qty">2 wraps</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+              </div>
+              <div class="card__pricing">
+                <span class="card__price">₦1,000</span>
+              </div>
+              <button class="btn btn--cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+            </div>
+          </article>
+
+        </div><!-- /product-grid snacks -->
+      </div><!-- /row 4 -->
+
+    </section><!-- /product-area -->
+  </main><!-- /main-content -->
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" id="contact">
+
+    <!-- Footer top: brand + columns -->
+    <div class="footer__top">
+
+      <!-- Brand -->
+      <div class="footer__brand">
+        <div class="footer-logo">
+          <span>🍲</span>
+          <span class="logo-main">MamaPut</span><span class="logo-accent">Online</span>
+        </div>
+        <p>Real Nigerian home cooking, delivered fresh to your door every day. Order now, eat well.</p>
+        <p class="footer__address">
+          <i class="fas fa-map-marker-alt"></i> 14 Oba Akran Avenue, Ikeja, Lagos, Nigeria<br/>
+          <i class="fas fa-phone"></i> 0800-MAMPUT (0800-626788)<br/>
+          <i class="fas fa-envelope"></i> hello@mamaputonline.ng
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#soups">Soups</a></li>
+          <li><a href="#rice">Rice &amp; Grains</a></li>
+          <li><a href="#proteins">Proteins</a></li>
+          <li><a href="#snacks">Snacks &amp; Sides</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer__col" id="services">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Bulk Orders</a></li>
+          <li><a href="#">Party Catering</a></li>
+          <li><a href="#">Meal Subscriptions</a></li>
+          <li><a href="#">Gift Vouchers</a></li>
+          <li><a href="#">Corporate Meals</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="footer__col" id="customer-service">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Delivery Zones</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+    </div><!-- /footer__top -->
+
+    <!-- Social Media Row -->
+    <div class="footer__social">
+      <h4>Follow Us &amp; Stay Connected</h4>
+      <div class="social-links">
+        <a href="#" class="social-link social-link--facebook" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i><span>Facebook</span>
+        </a>
+        <a href="#" class="social-link social-link--instagram" aria-label="Instagram">
+          <i class="fab fa-instagram"></i><span>Instagram</span>
+        </a>
+        <a href="#" class="social-link social-link--twitter" aria-label="Twitter / X">
+          <i class="fab fa-x-twitter"></i><span>Twitter/X</span>
+        </a>
+        <a href="#" class="social-link social-link--tiktok" aria-label="TikTok">
+          <i class="fab fa-tiktok"></i><span>TikTok</span>
+        </a>
+        <a href="#" class="social-link social-link--youtube" aria-label="YouTube">
+          <i class="fab fa-youtube"></i><span>YouTube</span>
+        </a>
+        <a href="#" class="social-link social-link--whatsapp" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+        </a>
+        <a href="#" class="social-link social-link--discord" aria-label="Discord">
+          <i class="fab fa-discord"></i><span>Discord</span>
+        </a>
+        <a href="#" class="social-link social-link--telegram" aria-label="Telegram">
+          <i class="fab fa-telegram"></i><span>Telegram</span>
+        </a>
+      </div>
+    </div><!-- /footer__social -->
+
+    <!-- Footer bottom: copyright -->
+    <div class="footer__bottom">
+      <p>© 2025 MamaPutOnline. All rights reserved. | Made with ❤️ in Nigeria 🇳🇬</p>
+      <p>Powered by fresh ingredients &amp; Mama's secret recipes.</p>
+    </div>
+
+  </footer><!-- /footer -->
+
+
+  <!-- ============================================================
+       CART TOAST NOTIFICATION
+  ============================================================ -->
+  <div class="toast" id="toast">Item added to cart! 🛒</div>
+
+
+  <!-- ============================================================
+       INLINE JAVASCRIPT
+       (Quantity controls + cart counter + toast + sidebar highlight)
+  ============================================================ -->
+  <script>
+    /* ---- Cart counter ---- */
+    let cartCount = 0;
+    const cartDisplay = document.querySelector('.cart-count');
+
+    /* Add to cart: bump counter, show toast */
+    function addToCart(btn) {
+      cartCount++;
+      cartDisplay.textContent = cartCount;
+      cartDisplay.classList.add('bump');
+      setTimeout(() => cartDisplay.classList.remove('bump'), 300);
+
+      showToast();
+    }
+
+    /* Quantity +/- buttons */
+    function changeQty(btn, delta) {
+      const valEl = btn.parentElement.querySelector('.qty-val');
+      let val = parseInt(valEl.textContent, 10) + delta;
+      if (val < 1) val = 1;
+      valEl.textContent = val;
+    }
+
+    /* Toast notification */
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('toast--show');
+      setTimeout(() => toast.classList.remove('toast--show'), 2500);
+    }
+
+    /* Sidebar active link highlight on scroll */
+    const sections = document.querySelectorAll('.product-row');
+    const sidebarLinks = document.querySelectorAll('.sidebar__link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 160) {
+          current = sec.id;
+        }
+      });
+      sidebarLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    /* Smooth-scroll for all anchor links */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

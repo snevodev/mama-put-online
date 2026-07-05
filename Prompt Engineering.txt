@@ -1,0 +1,167 @@
+
+MamaPutOnline Landing Page –  Vibe Engineering Prompt
+
+LLM used (ChatGPT, Claude, DeepSeek, Grok)
+
+Tech Requirements:
+Use HTML5 and CSS3, only.
+Mobile-first responsive design.
+Semantic HTML structure.
+Clean folder structure.
+Smooth animations using CSS keyframes and transitions.
+Modern UI/UX practices.
+Accessible color contrast and typography.
+Optimized for performance.
+
+
+PROMPT: I am a new software developer. Help me build a modern, responsive landing page for MamaPutOnline, 
+an online Nigerian cooked meal takeaway restaurant.
+
+
+Prompt #1 — Global Design System.
+Aesthetic & Color Direction->
+
+"Set a warm, earthy Nigerian food-market aesthetic. 
+Use deep red (#8B0000) as primary brand color, saffron gold (#D4901A) as accent, 
+cream (#FDF6EC) as background, and dark charcoal (#1A1A1A) for text. 
+Pair Playfair Display (headings) with DM Sans (body). 
+The vibe should feel like stepping into a rich, welcoming mama's kitchen — not a sterile delivery app. 
+Add subtle food-themed decorative elements and smooth animations throughout the page."
+
+Prompt #2 — Sticky Navbar
+
+Navigation & Logo
+"Design a sticky top navbar with a bold MamaPutOnline logo ( pot emoji + Playfair Display typography) on the top left. 
+The navbar background should be deep red. 
+Add hover underline animation on nav links: Products (with dropdown), Services, Customer Service, Contact Us. 
+Place a rounded search bar on the top right, followed by a shopping cart icon with a live badge counter. 
+Add a mobile hamburger menu for smaller screens. 
+The navbar must remain sticky as users scroll and display a subtle shadow effect."
+
+Prompt #3 — Hero Section
+Split-Screen Hero with CTA
+"Create a hero section occupying at least 55% of viewport height. Split it 50/50 horizontally.
+ Left side: a vivid, steaming Nigerian egusi soup image with a slow zoom-in animation 
+ and a 'Freshly Cooked Daily' badge positioned over the image. 
+ Right side: a deep red content panel with a Playfair Display headline saying 
+ 'Don't Miss Mama's Table — It's Online!', urgency sub-copy, a gold CTA button ('Order Now'), 
+ and 3 animated stat counters showing: 5,000+ Orders Delivered, 100+ Daily Meals Prepared, 
+ and 98% Happy Customers. Stagger all elements using fadeUp keyframe animations."
+
+Prompt #4 — Category Pills
+Horizontal Scrollable Filter Bar->
+
+"Below the hero, insert a slim horizontally-scrollable category strip with emoji-labeled pills: 
+All Items, Soups, Rice Dishes, Proteins, Swallow, Plantain, Snacks, Party Packs, Vegetarian. 
+Active pill fills with deep red and white text. 
+On mobile, hide the scrollbar but keep scrolling functionality. Hover transitions should feel snappy using 200ms ease animations."
+
+Prompt #5 — Main Layout
+Sidebar + Product Grid
+
+"Split the main content area into a sticky left sidebar (240px wide) and a right product grid. 
+The sidebar should have a red header labelled 'Browse Menu', followed by category links with emoji icons. 
+Add a red left-border indicator on hover and active states, with smooth padding animations. 
+The right content area should organise products into labelled sections with 'See All' links. 
+Use a 4-column CSS grid on desktop, 2-column on tablet, and 1-column on mobile."
+
+Prompt #6 — Product Cards
+
+Food Cards with Naira Pricing
+
+"Design premium food product cards with rounded corners (14px), subtle shadows, and hover lift effects. 
+Include an image section (170px tall) with zoom-on-hover animation. Overlay badges: 
+'Best Seller' (gold), 'New' (teal), and '% OFF' (red). 
+Below the image display a Playfair Display product title, a quantity/weight description, 
+a 5-star rating system with review count, and Nigerian Naira pricing. 
+Show current price in deep red, original price with strikethrough styling, and a teal 'Save X%' pill. 
+At the bottom place a full-width deep-red 'Add to Cart +' button with hover scale animation."
+
+Products should include authentic Nigerian meals sold by MamaPutOnline such as Egusi Soup,
+Ewedu Soup, Ora Soup, Edikaikong Soup, Okazi Soup, Ogbono Soup, Okro Soup, Jollof Rice, 
+Fried Rice, Porridge Yam, Porridge Beans, Fried Plantain,
+ Abacha, Nkwobi, Fried Chicken, Kpomo, and Party Packs.
+
+Prompt #7 — Promo Banner
+
+Full-Width Mid-Page Offer Strip
+
+"Between product sections, insert a full-width promotional banner with a dark-red gradient background.
+Left side: bold headline saying 'FREE Delivery on Orders Above ₦10,000!' with supporting sub-text.
+Right side: a white CTA button labelled 'Order Today'.
+Add a large semi-transparent food emoji as a decorative background element. Apply rounded corners and subtle floating animation."
+
+Prompt #8 — Testimonials Section
+
+Customer Reviews
+
+Create a 3-column testimonials section displaying customer avatars, names, star ratings, and review text. 
+Use white cards with soft shadows and hover lift effects. 
+Add subtle fade-up reveal animations as users scroll. 
+Make the section feel trustworthy and community-driven."
+
+Prompt #9 — Newsletter Section
+
+Email Subscription
+
+Create a newsletter signup section before the footer.
+Use a cream background with food-themed decorative elements.
+ Add a heading encouraging visitors to receive meal updates, discounts, and special offers.
+Include a rounded email input field and a gold subscribe button with hover animations."
+
+Prompt #10 — Footer
+
+Rich Footer with Social Media
+
+"Build a rich dark-charcoal footer in a 4-column grid. 
+Column one should contain the MamaPutOnline logo, short brand description, and social media icons. 
+Include Facebook, Instagram, X (Twitter), TikTok, WhatsApp, and YouTube with gold hover animations. 
+Column two should contain Quick Links. Column three should contain Customer Service links. 
+Column four should contain a newsletter signup form with inline subscribe button."
+
+"Add a bottom footer bar displaying copyright information, 
+a Nigeria flag emoji 🇳🇬, and text showing that MamaPutOnline proudly serves authentic Nigerian meals. 
+The footer should remain visually balanced and positioned at the bottom of the page."
+
+Prompt #11 — Animation System
+
+Motion & User Experience
+
+"Create a complete animation system using CSS keyframes. 
+Include fadeUp, fadeIn, slideLeft, slideRight, floating effects, image zoom effects, 
+button ripple effects, and scroll reveal animations. Maintain smooth 60fps performance. 
+Hover interactions should feel premium and responsive."
+
+Prompt #12 — Responsiveness
+
+Mobile-First Optimization
+
+Ensure the entire landing page is fully responsive across desktop, tablet, and mobile devices.
+ Optimise spacing, typography, navigation, product grids, sidebar behaviour,
+and call-to-action buttons for smaller screens.
+Maintain excellent readability and usability while preserving the premium MamaPutOnline brand identity. Thank You!
+
+====================================
+  CHANGES I MADE AFTER REVIEWING THE CHATGPT GENERATED CODE:
+
+1. Added a custom MamaPutOnline logo to the top-left corner of the navigation bar for stronger brand identity.
+
+2.  Redesigned the header layout and improved spacing between the logo, navigation links, search bar, and cart icon.
+
+3. Updated the website color scheme to use a more professional combination of dark red, gold, and cream colors.
+
+4.  Increased the size and visibility of the logo for better branding.
+
+5.  Downloaded and used food images for the product cards to create a more realistic and visually appealing user interface.
+
+6. Expanded the product section with larger food cards and additional meal categories.
+
+7. Improved the "Why Choose MamaPutOnline" section by adding descriptive content and better card styling.
+
+8. Redesigned the footer to include contact information, quick links, popular meals, customer service links, newsletter subscription, and social media icons.
+
+9.  Enhanced the responsive design to ensure the website displays properly on desktop, tablet, and mobile devices.
+
+10. Improved spacing, typography, hover effects, and overall user interface consistency throughout the landing page.
+
+11. Optimized the mobile layout to prevent content overflow and improve readability.

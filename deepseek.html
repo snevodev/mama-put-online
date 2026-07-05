@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MamaPutOnline | Authentic Nigerian Takeaway Meals</title>
+    <!-- 
+        ================================================
+        PROJECT: MAMAPUTONLINE LANDING PAGE
+        AUTHOR: VIBE CODING ASSISTANT
+        DESCRIPTION: Online takeaway restaurant selling 
+        Nigerian soups, rice dishes, and local delicacies.
+        FEATURES: Hero split-section, product cards with
+        quantity, price in Naira, discounts, side-panel 
+        navigation, fully responsive.
+        ================================================
+    -->
+    <style>
+        /* ---------- RESET & GLOBAL STYLES ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #fef8f0;  /* warm off-white background, like a cozy kitchen */
+            color: #1e1e2a;
+            line-height: 1.5;
+        }
+
+        /* ---------- UTILITY CLASSES ---------- */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ---------- HEADER & MENU BAR (dark red & blue vibe) ---------- */
+        .top-bar {
+            background: linear-gradient(135deg, #8b0000 0%, #b22222 40%, #1e3a8a 100%);
+            /* dark red to deep blue gradient */
+            padding: 0.75rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+
+        /* Logo area */
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFD966, #FFF3cf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        .logo span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #ffecb3;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Menu */
+        .nav-menu ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #fff5e6;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: 0.2s;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-menu a:hover {
+            border-bottom-color: #FFD966;
+            color: #FFD966;
+        }
+
+        /* Search window */
+        .search-area {
+            background: white;
+            border-radius: 40px;
+            padding: 0.4rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .search-area input {
+            border: none;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.9rem;
+            width: 200px;
+            outline: none;
+            border-radius: 30px;
+            font-family: inherit;
+        }
+        .search-area button {
+            background: #8b0000;
+            border: none;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .search-area button:hover {
+            background: #b22222;
+        }
+
+        /* Responsive header */
+        @media (max-width: 850px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .nav-menu ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .search-area {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .search-area input {
+                flex: 1;
+            }
+        }
+
+        /* ---------- HERO SECTION (30% vertical min, 100% width, split) ---------- */
+        .hero-section {
+            display: flex;
+            flex-wrap: wrap;
+            background: linear-gradient(115deg, #fff3e0 0%, #ffe4cc 100%);
+            min-height: 40vh;    /* well over 30% of viewport (dynamic) */
+            width: 100%;
+            align-items: center;
+        }
+        /* left side: image */
+        .hero-image {
+            flex: 1;
+            min-height: 320px;
+            background-image: url('https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 32px 32px 0;
+            margin: 1rem 0.5rem 1rem 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            /* alternative fallback: rich Nigerian soup style */
+        }
+        /* If image fails, nice fallback color */
+        .hero-image {
+            background-color: #d48c54;
+            background-blend-mode: overlay;
+        }
+        /* right side: bold CTA text */
+        .hero-text {
+            flex: 1;
+            padding: 2.5rem;
+            text-align: left;
+        }
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #5e2a0c;
+            margin-bottom: 1rem;
+        }
+        .hero-text h2 span {
+            color: #c7362b;
+            border-bottom: 3px solid #ffb347;
+        }
+        .hero-text p {
+            font-size: 1.3rem;
+            margin: 1.5rem 0;
+            color: #3e2a1f;
+        }
+        .cta-button {
+            background: #d62828;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .cta-button:hover {
+            background: #9b1d1d;
+            transform: scale(1.02);
+        }
+        @media (max-width: 780px) {
+            .hero-section {
+                flex-direction: column;
+            }
+            .hero-image {
+                width: 90%;
+                min-height: 260px;
+                border-radius: 28px;
+                margin: 1rem auto;
+            }
+            .hero-text h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* ---------- MAIN SECTION: side panel + product cards grid ---------- */
+        .main-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 0 2rem;
+        }
+        /* Side panel (left) */
+        .side-panel {
+            flex: 0 0 240px;
+            background: #fff4e6;
+            border-radius: 28px;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .side-panel h3 {
+            font-size: 1.6rem;
+            border-left: 5px solid #b22222;
+            padding-left: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: #3b2a1f;
+        }
+        .side-panel ul {
+            list-style: none;
+        }
+        .side-panel li {
+            margin: 1.2rem 0;
+        }
+        .side-panel a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #754c24;
+            display: block;
+            padding: 0.4rem 0.6rem;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .side-panel a:hover {
+            background: #e6d5b8;
+            color: #8b0000;
+            padding-left: 1rem;
+        }
+        /* product grid area (right side) */
+        .products-grid-area {
+            flex: 1;
+        }
+        /* rows: each row flex wrap with at least 4 cards per row */
+        .row-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            justify-content: flex-start;
+        }
+        /* product card styles */
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            width: calc(25% - 1.5rem); /* 4 per row with gap */
+            min-width: 210px;
+            flex: 1 0 210px;
+            overflow: hidden;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #ffe2c9;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 28px rgba(0,0,0,0.12);
+        }
+        .card-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            background-color: #f3d9bf;
+        }
+        .card-content {
+            padding: 1rem 1rem 1.2rem;
+        }
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            color: #5e2a2a;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #7a5a44;
+            margin: 0.4rem 0;
+        }
+        .price-quantity {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 0.7rem 0;
+        }
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #c23b22;
+        }
+        .price small {
+            font-size: 0.75rem;
+            font-weight: normal;
+            color: #2c5a2e;
+        }
+        .original-price {
+            text-decoration: line-through;
+            font-size: 0.85rem;
+            color: #a5663a;
+        }
+        .discount-badge {
+            background: #c4450c;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+            margin-left: 0.5rem;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.8rem 0;
+            background: #faf3ea;
+            width: fit-content;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+        .quantity-control button {
+            background: #e6d5b8;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .quantity-control button:hover {
+            background: #cca668;
+        }
+        .qty-num {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+        .order-btn {
+            background: #b22222;
+            color: white;
+            width: 100%;
+            border: none;
+            border-radius: 40px;
+            padding: 0.6rem 0;
+            font-weight: bold;
+            margin-top: 0.6rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .order-btn:hover {
+            background: #8b0000;
+        }
+        @media (max-width: 1000px) {
+            .product-card {
+                width: calc(33.33% - 1.5rem);
+            }
+        }
+        @media (max-width: 750px) {
+            .product-card {
+                width: calc(50% - 1.5rem);
+            }
+            .main-layout {
+                flex-direction: column;
+            }
+            .side-panel {
+                position: static;
+                width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            .product-card {
+                width: 100%;
+            }
+        }
+
+        /* ---------- FOOTER with social links (discord included) ---------- */
+        .footer {
+            background: #1e1b1a;
+            color: #f7e7d4;
+            padding: 2rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            align-items: center;
+        }
+        .footer-logo h3 {
+            font-size: 1.8rem;
+            background: linear-gradient(145deg, #ffcd94, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            color: #fce6c4;
+            font-size: 1.4rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            background: #2d2a27;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-links a:hover {
+            background: #b22222;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        @media (max-width: 650px) {
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= HEADER / MENU BAR ================= -->
+<header class="top-bar">
+    <div class="logo">
+        <h1>MamaPutOnline</h1>
+        <span>🇳🇬 authentic Nigerian takeaway</span>
+    </div>
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Customer Service</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </nav>
+    <div class="search-area">
+        <input type="text" placeholder="Search egusi, jollof..." id="searchInput">
+        <button id="searchBtn">🔍 Search</button>
+    </div>
+</header>
+
+<!-- ================= HERO SECTION (30%+ vertical, split) ================= -->
+<section class="hero-section">
+    <div class="hero-image" 
+         style="background-image: url('https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+        <!-- steaming delicious dish background -->
+    </div>
+    <div class="hero-text">
+        <h2>🔥 Don't Miss <span>Authentic Flavours</span> 🔥</h2>
+        <p>Fresh Egusi, Jollof, Abacha & more — delivered to your doorstep!</p>
+        <button class="cta-button" id="heroCtaBtn">Order Now →</button>
+    </div>
+</section>
+
+<!-- ================= MAIN SECTION: side panel + product rows ================= -->
+<div class="main-layout">
+    <!-- LEFT SIDE PANEL (navigation within categories) -->
+    <aside class="side-panel">
+        <h3>📖 Our Menu</h3>
+        <ul>
+            <li><a href="#" data-cat="all">🍲 All Delicacies</a></li>
+            <li><a href="#" data-cat="soups">🍛 Thick Soups (Egusi, Ogbono, Okazi..)</a></li>
+            <li><a href="#" data-cat="rice">🍚 Rice Specials (Jollof/Fried Rice)</a></li>
+            <li><a href="#" data-cat="swallow-sides">🍠 Swallow & Sides (Porridge, Plantain)</a></li>
+            <li><a href="#" data-cat="native-delicacy">🥘 Native Delicacy (Abacha, Nkwobi)</a></li>
+        </ul>
+        <p style="margin-top: 1.5rem; font-size: 0.8rem;">⭐ Hot deals: up to 20% off!</p>
+    </aside>
+
+    <!-- PRODUCT GRID AREA - at least 3 rows, each row contains min 4 product cards -->
+    <div class="products-grid-area" id="productsGrid">
+        <!-- ROW 1: SOUPS & CLASSICS -->
+        <div class="row-cards" data-row="1">
+            <!-- product cards will be injected dynamically but also hardcoded for completeness and structure -->
+        </div>
+        <!-- ROW 2: RICE & PORRIDGE -->
+        <div class="row-cards" data-row="2"></div>
+        <!-- ROW 3: DELICACIES & SIDES -->
+        <div class="row-cards" data-row="3"></div>
+        <!-- ROW 4: BONUS (extra row with meat & snacks) ensuring rich content -->
+        <div class="row-cards" data-row="4"></div>
+    </div>
+</div>
+
+<!-- ================= FOOTER with social links (including discord) ================= -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h3>MamaPutOnline</h3>
+            <p>Home of soulful Nigerian meals</p>
+        </div>
+        <div class="social-links">
+            <a href="#">📘 Facebook</a>
+            <a href="#">📸 Instagram</a>
+            <a href="#">🐦 Twitter</a>
+            <a href="#">💬 Discord</a>
+            <a href="#">📞 WhatsApp</a>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy; 2026 MamaPutOnline — Taste of home, delivered with love 🇳🇬
+    </div>
+</footer>
+
+<script>
+    // ================= PRODUCT DATABASE WITH PRICES, QUANTITIES, DISCOUNTS =================
+    // Each product includes name, basePrice (₦), quantity step (default 1), discountDesc, category, imagePlaceholder.
+    const productsCatalog = [
+        // Soups category
+        { name: "Egusi Soup", price: 4500, unit: "1 portion", discount: "10% OFF", finalPrice: 4050, category: "soups", imgLabel: "egusi" },
+        { name: "Ewedu & Amala", price: 3800, unit: "Combo pack", discount: "5% OFF", finalPrice: 3610, category: "soups", imgLabel: "ewedu" },
+        { name: "Ora Soup", price: 4700, unit: "Full pot", discount: "15% OFF", finalPrice: 3995, category: "soups", imgLabel: "ora" },
+        { name: "Edikaikong", price: 5200, unit: "Family size", discount: "₦500 off", finalPrice: 4700, category: "soups", imgLabel: "edika" },
+        { name: "Okazi Soup", price: 4900, unit: "1 portion", discount: "12% OFF", finalPrice: 4312, category: "soups", imgLabel: "okazi" },
+        { name: "Ogbono Soup", price: 4300, unit: "w/ assorted", discount: "8% OFF", finalPrice: 3956, category: "soups", imgLabel: "ogbono" },
+        { name: "Okro Soup", price: 3500, unit: "Fresh okro", discount: "₦300 off", finalPrice: 3200, category: "soups", imgLabel: "okro" },
+        // Rice & classics
+        { name: "Jollof Rice", price: 3200, unit: "Large rice", discount: "10% OFF", finalPrice: 2880, category: "rice", imgLabel: "jollof" },
+        { name: "Fried Rice", price: 3800, unit: "with veggies", discount: "Buy 1 get 1 drink", finalPrice: 3800, category: "rice", imgLabel: "friedrice" },
+        { name: "Porridge Yam", price: 2900, unit: "Yam pottage", discount: "₦200 off", finalPrice: 2700, category: "swallow-sides", imgLabel: "porridgeyam" },
+        { name: "Porridge Beans", price: 2700, unit: "with yaji", discount: "7% OFF", finalPrice: 2511, category: "swallow-sides", imgLabel: "beans" },
+        { name: "Fried Plantain (Dodo)", price: 1800, unit: "6 slices", discount: "No discount", finalPrice: 1800, category: "swallow-sides", imgLabel: "dodo" },
+        // Delicacies
+        { name: "Abacha (African Salad)", price: 3500, unit: "Spicy mix", discount: "₦400 off", finalPrice: 3100, category: "native-delicacy", imgLabel: "abacha" },
+        { name: "Nkwobi", price: 5500, unit: "Cow foot delicacy", discount: "15% OFF", finalPrice: 4675, category: "native-delicacy", imgLabel: "nkwobi" },
+        { name: "Fried Chicken", price: 4200, unit: "4 pieces", discount: "12% OFF", finalPrice: 3696, category: "rice", imgLabel: "chicken" },
+        { name: "Kpomo (Cow skin)", price: 2800, unit: "Spicy sauce", discount: "₦300 off", finalPrice: 2500, category: "native-delicacy", imgLabel: "kpomo" },
+        // additional to fill rows
+        { name: "Afang Soup", price: 5100, unit: "Traditional", discount: "₦200 off", finalPrice: 4900, category: "soups", imgLabel: "afang" },
+        { name: "White Rice & Stew", price: 3000, unit: "with tomato stew", discount: "Buy 1 get 1 small", finalPrice: 3000, category: "rice", imgLabel: "whiterice" },
+        { name: "Moi Moi", price: 1500, unit: "2 wraps", discount: "10% OFF", finalPrice: 1350, category: "swallow-sides", imgLabel: "moimoi" }
+    ];
+
+    // Helper to generate background image style placeholder (rich food images)
+    function getImageForProduct(product) {
+        // using high-quality unsplash / placeholder but keep Nigerian food vibe
+        const imgMap = {
+            egusi: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            ewedu: "https://images.pexels.com/photos/4005178/pexels-photo-4005178.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            ora: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            edika: "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            okazi: "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            ogbono: "https://images.pexels.com/photos/4110010/pexels-photo-4110010.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            okro: "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            jollof: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            friedrice: "https://images.pexels.com/photos/7231994/pexels-photo-7231994.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            porridgeyam: "https://images.pexels.com/photos/4110008/pexels-photo-4110008.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            beans: "https://images.pexels.com/photos/4110006/pexels-photo-4110006.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            dodo: "https://images.pexels.com/photos/922538/pexels-photo-922538.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            abacha: "https://images.pexels.com/photos/6605299/pexels-photo-6605299.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            nkwobi: "https://images.pexels.com/photos/6605307/pexels-photo-6605307.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            chicken: "https://images.pexels.com/photos/6210880/pexels-photo-6210880.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            kpomo: "https://images.pexels.com/photos/5192752/pexels-photo-5192752.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            afang: "https://images.pexels.com/photos/4110002/pexels-photo-4110002.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            whiterice: "https://images.pexels.com/photos/4110005/pexels-photo-4110005.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop",
+            moimoi: "https://images.pexels.com/photos/3715000/pexels-photo-3715000.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop"
+        };
+        let key = product.imgLabel || product.name.toLowerCase().split(" ")[0];
+        return imgMap[key] || "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop";
+    }
+
+    // Build dynamic product cards across 4 rows (each row at least 4 cards)
+    function renderAllProducts() {
+        // Split products into rows: Row1: soups (first 4-5), Row2: rice & porridge, Row3: native & sides, Row4: remaining
+        const soups = productsCatalog.filter(p => p.category === "soups");
+        const riceDishes = productsCatalog.filter(p => p.category === "rice");
+        const sides = productsCatalog.filter(p => p.category === "swallow-sides");
+        const natives = productsCatalog.filter(p => p.category === "native-delicacy");
+        // combine to make at least 4 per row
+        const row1items = soups.slice(0,5); // 5 soups
+        const row2items = riceDishes.slice(0,3).concat(sides.slice(0,2)); // at least 4
+        const row3items = natives.slice(0,3).concat(productsCatalog.filter(p => p.name === "Kpomo" || p.name === "Afang Soup"));
+        const row4items = [productsCatalog.find(p=>p.name==="Moi Moi"), productsCatalog.find(p=>p.name==="White Rice & Stew"), productsCatalog.find(p=>p.name==="Okazi Soup"), productsCatalog.find(p=>p.name==="Fried Chicken")].filter(Boolean);
+        
+        const rows = [row1items, row2items, row3items, row4items];
+        const gridContainer = document.getElementById("productsGrid");
+        gridContainer.innerHTML = "";
+        rows.forEach((rowProducts, idx) => {
+            const rowDiv = document.createElement("div");
+            rowDiv.className = "row-cards";
+            rowProducts.forEach(prod => {
+                const discountText = prod.discount !== "No discount" ? `<span class="discount-badge">${prod.discount}</span>` : "";
+                const finalPriceHtml = prod.finalPrice ? prod.finalPrice : prod.price;
+                const originalPriceShow = prod.finalPrice && prod.finalPrice !== prod.price ? `<span class="original-price">₦${prod.price}</span>` : "";
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.setAttribute("data-category", prod.category);
+                card.innerHTML = `
+                    <div class="card-img" style="background-image: url('${getImageForProduct(prod)}');"></div>
+                    <div class="card-content">
+                        <div class="product-title">${prod.name}</div>
+                        <div class="product-desc">${prod.unit}</div>
+                        <div class="price-quantity">
+                            <span class="price">₦${finalPriceHtml}</span> ${originalPriceShow} ${discountText}
+                        </div>
+                        <div class="quantity-control" data-product="${prod.name}">
+                            <button class="qty-minus">-</button>
+                            <span class="qty-num">1</span>
+                            <button class="qty-plus">+</button>
+                        </div>
+                        <button class="order-btn">🛒 Add to Cart</button>
+                    </div>
+                `;
+                rowDiv.appendChild(card);
+            });
+            gridContainer.appendChild(rowDiv);
+        });
+        attachQuantityEvents();
+        attachOrderAlerts();
+    }
+
+    function attachQuantityEvents() {
+        document.querySelectorAll(".quantity-control").forEach(ctrl => {
+            const minus = ctrl.querySelector(".qty-minus");
+            const plus = ctrl.querySelector(".qty-plus");
+            const qtySpan = ctrl.querySelector(".qty-num");
+            let qty = 1;
+            minus.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if(qty > 1) qty--;
+                qtySpan.innerText = qty;
+            });
+            plus.addEventListener("click", (e) => {
+                e.stopPropagation();
+                qty++;
+                qtySpan.innerText = qty;
+            });
+        });
+    }
+
+    function attachOrderAlerts() {
+        document.querySelectorAll(".order-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const card = btn.closest(".product-card");
+                const title = card.querySelector(".product-title")?.innerText;
+                const qtySpan = card.querySelector(".qty-num")?.innerText;
+                alert(`✅ Added ${qtySpan} x ${title} to your MamaPutOnline basket! 🍛 Enjoy!`);
+            });
+        });
+    }
+
+    // category filtering via side panel
+    function setupFiltering() {
+        const links = document.querySelectorAll(".side-panel a");
+        links.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const cat = link.getAttribute("data-cat");
+                const allCards = document.querySelectorAll(".product-card");
+                if(cat === "all") {
+                    allCards.forEach(c => c.style.display = "");
+                } else {
+                    allCards.forEach(card => {
+                        if(card.getAttribute("data-category") === cat) card.style.display = "";
+                        else card.style.display = "none";
+                    });
+                }
+            });
+        });
+    }
+
+    // Hero CTA & Search functionality
+    document.getElementById("heroCtaBtn")?.addEventListener("click", () => {
+        alert("🎉 Flash Sale! Use code MAMA20 for 20% off on your first order. Let's feast!");
+    });
+    document.getElementById("searchBtn")?.addEventListener("click", () => {
+        const term = document.getElementById("searchInput").value.toLowerCase();
+        const allCards = document.querySelectorAll(".product-card");
+        let found = false;
+        allCards.forEach(card => {
+            const title = card.querySelector(".product-title")?.innerText.toLowerCase();
+            if(title && title.includes(term)) {
+                card.style.display = "";
+                found = true;
+            } else {
+                card.style.display = "none";
+            }
+        });
+        if(!found && term) alert("😢 No meals found — try 'jollof' or 'egusi'!");
+    });
+
+    // Initialize
+    renderAllProducts();
+    setupFiltering();
+</script>
+</body>
+</html>
